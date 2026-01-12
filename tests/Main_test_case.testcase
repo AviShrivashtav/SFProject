@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<testCase guid="d310200d-0a91-4152-98bb-c3cc3c00ee0e">
+  <summary/>
+  <steps>
+    <apiCall apiId="com.provar.plugins.forcedotcom.core.testapis.ApexConnect" guid="a804d2e2-0189-4849-aef8-43d0d39b1c7e" name="ApexConnect" testItemId="1" title="Salesforce Connect: sf_connection (Test)">
+      <arguments>
+        <argument id="connectionName">
+          <value class="value" valueClass="string">sf_connection</value>
+        </argument>
+        <argument id="connectionId">
+          <value class="value" valueClass="id">4041ea32-2c56-405b-973a-c9f0e84aa9a8</value>
+        </argument>
+        <argument id="resultName">
+          <value class="value" valueClass="string">sf_connection</value>
+        </argument>
+        <argument id="resultScope">
+          <value class="value" valueClass="string">Test</value>
+        </argument>
+        <argument id="uiApplicationName">
+          <value class="value" valueClass="string">LightningSales</value>
+        </argument>
+        <argument id="quickUiLogin">
+          <value class="value" valueClass="boolean">true</value>
+        </argument>
+        <argument id="closeAllPrimaryTabs">
+          <value class="value" valueClass="boolean">true</value>
+        </argument>
+        <argument id="reuseConnectionName"/>
+        <argument id="alreadyOpenBehaviour">
+          <value class="value" valueClass="string">Fail</value>
+        </argument>
+        <argument id="privateBrowsingMode"/>
+        <argument id="enableObjectIdLogging">
+          <value class="value" valueClass="boolean">true</value>
+        </argument>
+        <argument id="autoCleanup"/>
+        <argument id="cleanupConnectionName"/>
+        <argument id="logFileLocation"/>
+        <argument id="username"/>
+        <argument id="password"/>
+        <argument id="securityToken"/>
+        <argument id="environment"/>
+        <argument id="lightningMode">
+          <value class="value" valueClass="string">default</value>
+        </argument>
+        <argument id="webBrowser"/>
+      </arguments>
+    </apiCall>
+    <apiCall apiId="com.provar.plugins.bundled.apis.control.StepGroup" guid="fc229d9b-860e-48fa-9bb9-f41b18954398" name="StepGroup" testItemId="3" title="Readexcfile">
+      <arguments>
+        <argument id="description">
+          <value class="value" valueClass="string">Readexcfile</value>
+        </argument>
+      </arguments>
+      <parameterValueSources>
+        <parameterValueSource variableName="SourceData1" variableScope="Test">
+          <cacheToken>C:/Users/Admin/Provar/workspace-Demo/Demo/templates/Case info.xlsx;1767938691739</cacheToken>
+          <sourceValue class="excelTarget" namesLocation="FirstRowOfRange" whereComparison="EqualTo">
+            <workbookPath class="value" valueClass="string">templates/prov.xlsx</workbookPath>
+            <worksheetName class="value"/>
+            <valuesRange class="value"/>
+          </sourceValue>
+        </parameterValueSource>
+      </parameterValueSources>
+      <clauses>
+        <clause name="hidden" testItemId="4"/>
+      </clauses>
+    </apiCall>
+    <caseCall guid="6ff2367f-996f-4679-b0ce-ef86301e1be7" testCaseId="71ecb73c-bcec-422a-b162-f36f978e6a60" testCasePath="tests/Callable_test_case.testcase" testItemId="2">
+      <arguments>
+        <argument id="reuseConnectionName">
+          <value class="value" valueClass="string">sf_connection</value>
+        </argument>
+        <argument id="Data">
+          <value class="variable">
+            <path element="SourceData1"/>
+          </value>
+        </argument>
+      </arguments>
+    </caseCall>
+  </steps>
+</testCase>
